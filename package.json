@@ -1,0 +1,146 @@
+{
+  "name": "college-billing-kiosk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "College Billing Kiosk - QR Code Based Bill Printing System",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "date-fns": "^2.30.0",
+    "framer-motion": "^10.16.4",
+    "lucide-react": "^0.294.0",
+    "qrcode.react": "^3.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "react-to-print": "^2.14.15"
+  },
+  "main": "public/electron.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-pack": "npm run build && electron-builder",
+    "electron-build": "npm run build && electron-builder --win",
+    "electron-build-all": "npm run build && electron-builder --win --x64",
+    "dist": "npm run build && electron-builder --win --publish=never",
+    "pack": "npm run build && electron-builder --dir",
+    "preelectron-pack": "npm run build"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1",
+    "electron-reload": "^2.0.0-alpha.1",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.amenity.qr-billing-kiosk",
+    "productName": "QR Billing Kiosk - Amenity Restaurant",
+    "copyright": "Copyright © 2025 Amenity Restaurant",
+    "npmRebuild": false,
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "public/electron.js",
+      "public/preload.js",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "node_modules/electron/dist/icudtl.dat",
+        "to": "icudtl.dat"
+      },
+      {
+        "from": "node_modules/electron/dist/chrome_100_percent.pak",
+        "to": "chrome_100_percent.pak"
+      },
+      {
+        "from": "node_modules/electron/dist/chrome_200_percent.pak", 
+        "to": "chrome_200_percent.pak"
+      },
+      {
+        "from": "node_modules/electron/dist/resources.pak",
+        "to": "resources.pak"
+      },
+      {
+        "from": "node_modules/electron/dist/snapshot_blob.bin",
+        "to": "snapshot_blob.bin"
+      },
+      {
+        "from": "node_modules/electron/dist/locales",
+        "to": "locales"
+      },
+      {
+        "from": "node_modules/electron-is-dev",
+        "to": "node_modules/electron-is-dev"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "assets/",
+        "to": "assets/",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "pavakie.png",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "${productName}-${version}.${ext}",
+      "forceCodeSigning": false,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QR Billing Kiosk",
+      "installerIcon": "pavakie.png",
+      "uninstallerIcon": "pavakie.png",
+      "installerHeaderIcon": "pavakie.png",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "compression": "maximum",
+    "removePackageScripts": true
+  }
+}

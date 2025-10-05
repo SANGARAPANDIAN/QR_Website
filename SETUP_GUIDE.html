@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosk Setup Instructions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+        .code {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 3px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏫 College Billing Kiosk Setup Guide</h1>
+        <p>Complete setup instructions for your QR-based billing system</p>
+    </div>
+
+    <div class="step">
+        <h2>🚀 Step 1: Install Dependencies</h2>
+        <p>Open Command Prompt/Terminal and navigate to the project folder:</p>
+        <div class="code">
+cd "d:\Amenity\QR_website"
+npm install
+        </div>
+        <div class="success">
+            <strong>✅ Success:</strong> All packages installed successfully!
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>🖥️ Step 2: Test in Development</h2>
+        <p>Start the development server to test the kiosk:</p>
+        <div class="code">
+npm start
+        </div>
+        <p>This will open <strong>http://localhost:3000</strong> in your browser.</p>
+        <div class="warning">
+            <strong>🧪 Demo Mode:</strong> Press <strong>F2</strong> to simulate a QR scan with demo user credentials.
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>📦 Step 3: Build for Production</h2>
+        <p>Create the optimized production build:</p>
+        <div class="code">
+npm run build
+        </div>
+        <p>This creates a <strong>build</strong> folder with all the files needed for the kiosk.</p>
+    </div>
+
+    <div class="step">
+        <h2>🏢 Step 4: Deploy to Kiosk Computer</h2>
+        
+        <h3>Option A: Local Server (Recommended)</h3>
+        <div class="code">
+# Install a simple web server
+npm install -g serve
+
+# Serve the built files
+serve -s build -l 3000
+        </div>
+
+        <h3>Option B: Copy to Web Server</h3>
+        <p>Copy the contents of the <strong>build</strong> folder to your web server (IIS, Apache, etc.)</p>
+
+        <h3>Option C: Kiosk Mode (Full Screen)</h3>
+        <div class="code">
+# Windows - Chrome Kiosk Mode
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk --disable-web-security --allow-running-insecure-content http://localhost:3000
+
+# Windows - Edge Kiosk Mode  
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --kiosk http://localhost:3000
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>🖨️ Step 5: Printer Setup</h2>
+        <p>For automatic bill printing:</p>
+        <ul>
+            <li><strong>Thermal Printer:</strong> 80mm receipt printer (recommended)</li>
+            <li><strong>Regular Printer:</strong> Any Windows-compatible printer</li>
+            <li><strong>Browser Settings:</strong> Allow automatic printing in browser settings</li>
+        </ul>
+        <div class="warning">
+            <strong>⚙️ Chrome Print Settings:</strong><br>
+            Go to chrome://settings/content/printing and enable "Allow sites to print"
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>📱 Step 6: Mobile App Integration</h2>
+        <p>The QR code on the kiosk screen contains:</p>
+        <div class="code">
+{
+  "type": "billing_kiosk",
+  "kiosk_id": "KIOSK_123456789", 
+  "timestamp": "2025-09-04T10:30:00.000Z",
+  "action": "print_today_bills"
+}
+        </div>
+        <p>When students scan this QR from your mobile app:</p>
+        <ol>
+            <li>App detects kiosk QR code</li>
+            <li>App sends user credentials to kiosk endpoint</li>
+            <li>Kiosk fetches today's orders for that user</li>
+            <li>Bills are automatically printed</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h2>🎨 Step 7: Customization</h2>
+        
+        <h3>College Branding</h3>
+        <p>Edit <strong>src/App.js</strong> to update:</p>
+        <ul>
+            <li>College name and logo</li>
+            <li>Colors and theme</li>
+            <li>Contact information</li>
+        </ul>
+
+        <h3>Bill Format</h3>
+        <p>Customize the bill template in the <strong>BillReceipt</strong> component to match your requirements.</p>
+    </div>
+
+    <div class="step">
+        <h2>✨ Features Included</h2>
+        <div class="feature-list">
+            <div class="feature-item">
+                <h4>🔄 QR Code Display</h4>
+                <p>Static QR with kiosk information for mobile app scanning</p>
+            </div>
+            <div class="feature-item">
+                <h4>🖨️ Auto Bill Printing</h4>
+                <p>Prints all today's orders as separate bills automatically</p>
+            </div>
+            <div class="feature-item">
+                <h4>🎯 No Scroll Design</h4>
+                <p>Full-screen kiosk interface without scrolling</p>
+            </div>
+            <div class="feature-item">
+                <h4>⏰ Real-time Status</h4>
+                <p>Shows time, online status, and kiosk information</p>
+            </div>
+            <div class="feature-item">
+                <h4>🎨 Modern UI</h4>
+                <p>Beautiful animations and professional design</p>
+            </div>
+            <div class="feature-item">
+                <h4>📱 Mobile Integration</h4>
+                <p>Seamless connection with your existing mobile app</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>🔧 Troubleshooting</h2>
+        
+        <h3>Common Issues:</h3>
+        <ul>
+            <li><strong>Printer not working:</strong> Check browser print permissions</li>
+            <li><strong>QR not scanning:</strong> Ensure good lighting and camera permissions</li>
+            <li><strong>Database errors:</strong> Check internet connection and Supabase credentials</li>
+            <li><strong>Screen too small:</strong> Use F11 for full screen or kiosk mode</li>
+        </ul>
+
+        <h3>Testing:</h3>
+        <div class="code">
+# Test with demo mode
+Press F2 key to simulate QR scan with demo user
+        </div>
+    </div>
+
+    <div class="success">
+        <h2>🎉 Your Billing Kiosk is Ready!</h2>
+        <p>Students can now scan the QR code from their mobile app to get printed bills for all their orders from today. The system automatically handles multiple orders by printing each as a separate bill.</p>
+        
+        <p><strong>Next Steps:</strong></p>
+        <ul>
+            <li>Place the kiosk computer in your cafeteria</li>
+            <li>Connect a thermal printer for best results</li>
+            <li>Test with the demo mode (F2 key)</li>
+            <li>Train students to scan the QR with their mobile app</li>
+        </ul>
+    </div>
+
+    <div class="header">
+        <h3>💡 Pro Tips</h3>
+        <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>Use a touchscreen monitor for better user experience</li>
+            <li>Position the screen at eye level for easy QR scanning</li>
+            <li>Keep printer paper stocked for continuous operation</li>
+            <li>Test daily to ensure everything works smoothly</li>
+        </ul>
+    </div>
+
+</body>
+</html>
